@@ -1,0 +1,108 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Inicio - Cosmética Artesanal";
+}
+
+<!-- Hero Section -->
+<section class="py-5 text-center container-fluid bg-light position-relative" style="background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), url('https://images.unsplash.com/photo-1607006342456-ba27aed1364f?q=80&w=1200') no-repeat center center; background-size: cover;">
+    <div class="row py-lg-5">
+        <div class="col-lg-6 col-md-8 mx-auto">
+            <span class="text-uppercase text-muted tracking-wider">100% Hecho a Mano</span>
+            <h1 class="fw-light display-3 my-3 text-herbal">Tu piel merece el cuidado de la naturaleza</h1>
+            <p class="lead text-muted">Descubre nuestra línea premium de jabones y shampoos artesanales creados con extractos botánicos puros y aceites esenciales esenciales.</p>
+            <p>
+                <a href="#productos" class="btn btn-herbal my-2 px-4 py-2 shadow-sm">Ver Catálogo</a>
+                <a href="#acerca" class="btn btn-outline-herbal my-2 px-4 py-2 ms-2">Conócenos</a>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Beneficios Cortos -->
+<div class="container my-5">
+    <div class="row text-center g-4">
+        <div class="col-md-4">
+            <div class="p-3">
+                <i class="bi bi-heart-pulse-fill fs-1 text-herbal"></i>
+                <h4 class="mt-3">100% Orgánico</h4>
+                <p class="text-muted">Sin parabenos, sulfatos ni conservadores artificiales peligrosos.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3">
+                <i class="bi bi-flower1 fs-1 text-herbal"></i>
+                <h4 class="mt-3">Hecho a Mano</h4>
+                <p class="text-muted">Lotes pequeños controlados para garantizar la máxima frescura y calidad.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3">
+                <i class="bi bi-globe-americas fs-1 text-herbal"></i>
+                <h4 class="mt-3">Cruelty Free</h4>
+                <p class="text-muted">Fórmulas biodegradables, amigables con tu cuerpo y el planeta.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Productos Section -->
+<section id="productos" class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 text-herbal">Nuestros Productos</h2>
+            <p class="text-muted">Elaborados artesanalmente con ingredientes seleccionados minuciosamente.</p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            @foreach (var producto in Model.ListaProductos)
+            {
+                <div class="col">
+                    <div class="card h-100 card-product">
+                        <img src="@producto.ImagenUrl" class="card-img-top" alt="@producto.Nombre" style="height: 220px; object-fit: cover;">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-light text-success align-self-start mb-2 border border-success">@producto.Categoria</span>
+                            <h5 class="card-title fw-bold">@producto.Nombre</h5>
+                            <p class="card-text text-muted small flex-grow-1">@producto.Descripcion</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="fs-5 fw-bold text-herbal">$@producto.Precio MXN</span>
+                                <button class="btn btn-sm btn-herbal rounded-circle"><i class="bi bi-bag-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Acerca de Section -->
+<section id="acerca" class="py-5">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1546554137-f86b9593a222?q=80&w=800" class="img-fluid rounded-4 shadow" alt="Proceso de elaboración artesanal">
+            </div>
+            <div class="col-lg-6">
+                <span class="text-herbal fw-bold text-uppercase tracking-wider">Nuestra Historia</span>
+                <h2 class="display-4 my-3">El arte de sanar y limpiar con plantas</h2>
+                <p class="lead">En <strong>Herbal Care</strong>, creemos que el cuidado diario debe ser un ritual de reconexión con la tierra.</p>
+                <p class="text-muted">Nuestra empresa nació en un taller familiar con la misión de eliminar los químicos agresivos de la higiene diaria. Cada barra de jabón y botella de shampoo sólido o líquido se mezcla, vierte, corta y empaca 100% a mano. Utilizamos técnicas tradicionales de saponificación en frío para preservar las propiedades de los aceites vegetales y extractos herbales naturales.</p>
+                <div class="row g-3 mt-2">
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-herbal fs-4 me-2"></i>
+                            <span>Aceites esenciales puros</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-herbal fs-4 me-2"></i>
+                            <span>Empaques ecológicos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
